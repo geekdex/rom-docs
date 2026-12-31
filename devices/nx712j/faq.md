@@ -79,3 +79,17 @@ fastboot reboot
 自 `2026-12-30` 构建起，Recovery 已通过挂载 `modem` 分区、设置 `firmware_class.path=/firmware/image` 并按 `remoteproc*/name` 动态启动 ADSP，**`battery-voltage` 与 `battery-soc` 已能上报真实电量**（旧版 `2026-12-28` Recovery 会固定显示 `100%+` 假电量）。
 
 在 FastbootD 中查询 `fastboot getvar battery-soc-ok` 时仍会提示 `Fastboot HAL not found`，原因是未打包独立 `android.hardware.fastboot` HAL，**不影响实际电量读取与刷机**。
+
+## 8. `fastboot flash` 报 `FAILED (remote: 'unknown command')` 怎么办？
+
+这是 Nubia Z50 Ultra **原厂零售版 ABL 在 Bootloader Fastboot（`is-userspace: no`）下的已知限制**（即使 `unlocked: yes` 也会拒绝 `flash:` 命令）。
+
+解决方法：**先切换到 FastbootD（`is-userspace: yes`）再刷写**：
+
+```bash
+fastboot reboot fastboot         # 若当前已在 Bootloader
+# 或在开机状态下直接：adb reboot fastboot
+fastboot getvar is-userspace     # 必须返回 is-userspace: yes
+```
+
+确认返回 `is-userspace: yes` 后，再重新执行 [第二步](/devices/nx712j/flash-recovery) 中的 7 条 `fastboot flash` 命令，FastbootD 会自动匹配当前活动槽位（如 `vbmeta_b`、`boot_b`）。

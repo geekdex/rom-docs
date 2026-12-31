@@ -46,27 +46,48 @@ head:
 本步全程在 Fastboot 下完成，只要 [刷机工具准备](/devices/nx712j/tools-setup) 中的 ADB / Fastboot USB 驱动已装好即可，**不需要再装高通 9008 驱动**（那是解锁时用的）。
 :::
 
-## 1. 进入 Fastboot（Bootloader）模式
+## 1. 进入 FastbootD 模式（关键）
+
+::: danger 必须使用 FastbootD（`is-userspace: yes`），不要直接在 Bootloader 下刷写
+Nubia Z50 Ultra 原厂零售版 ABL 在 **Bootloader Fastboot（`is-userspace: no`）** 下执行 `fastboot flash` 会直接报错：
+`Writing 'vbmeta'  FAILED (remote: 'unknown command')`
+
+请务必先进入 **FastbootD**（用户态 `fastbootd`）再执行后续 7 条刷写命令。
+:::
 
 解锁完成后设备已清空数据，若尚未重新开启 USB 调试，请先完成开机向导并打开 **设置 → 系统 → 开发者选项 → USB 调试**，授权电脑。
 
-1. 连接手机与电脑，在终端执行：
-   ```powershell
-   adb reboot bootloader
-   ```
-2. 确认设备已被 Fastboot 识别：
+1. 按你当前所处状态，任选一种方式进入 **FastbootD**：
+   - **当前在 Android 系统内（推荐）**：
+     ```powershell
+     adb reboot fastboot
+     ```
+   - **当前已在 Bootloader Fastboot（`is-userspace: no`）**：
+     ```powershell
+     fastboot reboot fastboot
+     ```
+   - **当前已在 LineageOS Recovery 界面**：在菜单选择 **Advanced → Enter fastboot**。
+   ::: info 首次刷机（仍为原厂 Recovery）提示
+   上述 `adb reboot fastboot` / `fastboot reboot fastboot` 会启动用户态 FastbootD（已在新版 LineageOS Recovery 下实测全部 7 个镜像一次刷入 `OKAY`）。若在全新未刷过的原厂 Recovery 上未能正常进入 FastbootD 或不支持写入，请检查 USB 驱动，或参考 [解锁步骤](/devices/nx712j/unlock-bootloader) 在未恢复零售版 `abl_a` 前再尝试 / 使用 9008 写入。
+   :::
+2. 确认设备已进入 **FastbootD** 且已被识别：
    ```powershell
    fastboot devices
+   fastboot getvar is-userspace
    ```
-   **预期输出**：`<设备序列号>    fastboot`。若输出为空，检查设备管理器中的「Android Bootloader Interface」驱动（[刷机工具准备](/devices/nx712j/tools-setup)）并更换数据线 / USB 口；更多见 [常见问题](/devices/nx712j/faq)。
+   **预期输出**：`<设备序列号>    fastboot`，且 **`is-userspace: yes`**。若输出为空，检查设备管理器中的「Android Bootloader Interface」驱动（[刷机工具准备](/devices/nx712j/tools-setup)）并更换数据线 / USB 口；更多见 [常见问题](/devices/nx712j/faq)。
 3. （可选）查看当前活动槽位，通常是 `a` 或 `b`：
    ```powershell
    fastboot getvar current-slot
    ```
 
+::: tip 已经装有 LineageOS 24.0、仅需升级新版本？
+如果手机里已经有 LineageOS Recovery，**升级时无需再手动刷这 7 个镜像**：直接 `adb reboot recovery` → **Apply update → Apply from ADB** → `adb sideload <新版刷机包>.zip` 即可。
+:::
+
 ## 2. 刷入启动链与 Recovery 镜像
 
-在终端中切换到解压后的 **`images/`** 目录，**依次**执行以下 7 条命令：
+确认 `fastboot getvar is-userspace` 返回 **`yes`** 后，在终端中切换到解压后的 **`images/`** 目录，**依次**执行以下 7 条命令（FastbootD 会自动匹配当前活动槽位，例如 `vbmeta_b`、`boot_b`）：
 
 ```powershell
 fastboot flash --disable-verity --disable-verification vbmeta vbmeta.img
@@ -78,7 +99,7 @@ fastboot flash vendor_boot vendor_boot.img
 fastboot flash recovery recovery.img
 ```
 
-**预期结果**：每一条命令都输出 `Sending '...'` → `Writing '...'` → `OKAY`。若某条报 `FAILED (remote: ...)`，请停止并排查，不要继续后续命令。
+**预期结果**：每一条命令都输出 `Sending '<分区>_b'`（或 `_a`）→ `Writing '<分区>_b'` → `OKAY`。若报 `FAILED (remote: 'unknown command')`，请确认是否误停留在 Bootloader（`is-userspace: no`）而未进入 FastbootD（`is-userspace: yes`）。
 
 ::: warning 首次刷入前请核对分区名
 分区名为 `vbmeta`、`vbmeta_system`、`boot`、`init_boot`、`dtbo`、`vendor_boot`、`recovery`，共 7 个，缺一不可。不要刷 `abl`、`frp` 或 `super` 等分区。
