@@ -1,0 +1,36 @@
+# Nubia LineageOS
+
+> 努比亚机型 LineageOS 非官方（UNOFFICIAL）社区适配与文档站点。提供真实设备验证的适配状态、Bootloader 解锁、LineageOS Recovery 刷入、系统安装步骤与镜像校验信息。
+
+## 当前支持机型
+
+### Nubia Z50 Ultra (NX712J)
+- **代号 / 区域版本**: `NX712J` / `PQ82A11` (`CN_PQ82A11`)
+- **芯片平台**: Qualcomm Snapdragon 8 Gen 2 (`SM8550` / `kalama`)
+- **原厂基线**: Android 15 (`CN_PQ82A11-user 15 AQ3A.240812.002`)
+- **适配系统**: LineageOS 24.0 (Android 17, `UNOFFICIAL`, Beta)
+- **分区架构**: A/B 动态分区 (`super` = 10 GiB)
+
+#### 已真机验证正常
+- 120Hz 亮屏显示、触摸屏、USB / ADB / MTP / USB Gadget
+- Wi-Fi（2.4GHz / 5GHz 扫描、连接、自动回连、出厂 MAC 正常、国内网络连通性检测）
+- 相机（前后摄枚举、Aperture 预览、拍照保存、手电筒）
+- 音频（双扬声器外放、麦克风录音）
+- 蓝牙（开启与扫描正常）
+- 硬件传感器（33/33）、震动马达（oneshot）
+- 屏下指纹（Goodix `gf95xx` UDFPS 录入、锁屏图标、HBM 自动关闭与解锁正常）
+- Recovery / FastbootD 真实电量读取（ADSP + `firmware_class.path` 已修复）
+
+#### 已知问题 / 尚未验证
+- SELinux 当前为 `permissive`，稳定版前待收敛
+- `fastboot getvar battery-soc-ok` 报 `Fastboot HAL not found`（不影响 `battery-voltage` / `battery-soc`）
+- SIM 卡 / 通话 / 短信 / 5G / VoLTE、NFC、红外遥控、GPS 室外定位、高功率快充待补全实测
+
+## 文档索引
+- [机型概览与功能状态](/devices/nx712j/)
+- [刷机工具准备](/devices/nx712j/tools-setup)
+- [第 1 步：解锁 Bootloader](/devices/nx712j/unlock-bootloader)
+- [第 2 步：刷入 LineageOS Recovery](/devices/nx712j/flash-recovery)
+- [第 3 步：安装 LineageOS 24.0](/devices/nx712j/install-os)
+- [下载与更新日志](/devices/nx712j/downloads)
+- [常见问题](/devices/nx712j/faq)

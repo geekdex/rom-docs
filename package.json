@@ -1,0 +1,14 @@
+{
+  "name": "rom-docs",
+  "private": true,
+  "type": "module",
+  "description": "Nubia LineageOS 适配更新站（VitePress）",
+  "scripts": {
+    "dev": "vitepress dev . --host",
+    "build": "vitepress build .",
+    "preview": "vitepress preview . --host"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.3"
+  }
+}

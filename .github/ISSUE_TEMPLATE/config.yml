@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 社区讨论与体验反馈（GitHub Discussions）
+    url: https://github.com/geekdex/rom-docs/discussions
+    about: 交流刷机体验、提问或参与各机型讨论（与官网评论区同步）
+  - name: 在线文档站点
+    url: https://rom.algs.tech
+    about: 查看机型适配状态、刷机教程与校验下载

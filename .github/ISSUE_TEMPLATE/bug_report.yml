@@ -1,0 +1,55 @@
+name: 机型 Bug 反馈
+description: 反馈 Nubia LineageOS 适配中的崩溃、启动失败或功能异常
+title: "[NX712J] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！提交前请先确认已在官网 [FAQ](https://rom.algs.tech/devices/nx712j/faq) 和已知问题中排查过。
+        **请注意隐藏日志/截图中的手机号、IMEI、MAC 地址等个人隐私信息。**
+
+  - type: input
+    id: device
+    attributes:
+      label: 机型与代号
+      placeholder: 例如：Nubia Z50 Ultra (NX712J)
+    validations:
+      required: true
+
+  - type: input
+    id: build
+    attributes:
+      label: 构建版本日期
+      placeholder: 例如：lineage-24.0-20261230-UNOFFICIAL-NX712J
+    validations:
+      required: true
+
+  - type: dropdown
+    id: flash_method
+    attributes:
+      label: 刷机方式
+      options:
+        - 全新安装（已 Format data）
+        - 脏刷升级（保留数据）
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题描述与复现步骤
+      placeholder: |
+        1. 执行了什么操作
+        2. 实际发生了什么
+        3. 预期应该发生什么
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 相关日志（可选）
+      description: 可粘贴 `adb logcat -d -b crash` 或关键片段
+      render: shell
