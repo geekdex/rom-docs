@@ -29,7 +29,7 @@ export default defineConfig({
   lastUpdated: true,
   cleanUrls: true,
   ignoreDeadLinks: false,
-  srcExclude: ['README.md'],
+  srcExclude: ['README.md', 'files/**', 'tools/**'],
 
   sitemap: {
     hostname,

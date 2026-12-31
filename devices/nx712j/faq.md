@@ -30,7 +30,7 @@ adb reboot edl          # 进入 9008 EDL 模式
 按以下顺序排查：
 
 1. **换线换口**：使用支持数据传输的可靠 USB 数据线，直连电脑主板 USB 口（不要经过扩展坞 / USB Hub）。
-2. **Windows**：在设备管理器中查看是否出现 `Qualcomm HS-USB QDLoader 9008`（或 libusb 设备），若显示黄色感叹号，运行本仓库 [`tools/edl/install_edl_win10_win11.ps1`](https://github.com/geekdex/lineage_work/blob/main/tools/edl/install_edl_win10_win11.ps1) 或安装标准 Qualcomm 9008 驱动后重新插拔，详见 [刷机工具准备](/devices/nx712j/tools-setup)。ADB / Fastboot 驱动见 Google 官方 [OEM USB 驱动程序](https://developer.android.google.cn/studio/run/oem-usb?hl=zh-cn) 页面。
+2. **Windows**：在设备管理器中查看是否出现 `Qualcomm HS-USB QDLoader 9008`（或 libusb 设备），若显示黄色感叹号，运行本仓库 [`tools/edl/install_edl_win10_win11.ps1`](https://github.com/geekdex/rom-docs/blob/main/tools/edl/install_edl_win10_win11.ps1) 或安装标准 Qualcomm 9008 驱动后重新插拔，详见 [刷机工具准备](/devices/nx712j/tools-setup)。ADB / Fastboot 驱动见 Google 官方 [OEM USB 驱动程序](https://developer.android.google.cn/studio/run/oem-usb?hl=zh-cn) 页面。
 3. **Linux**：运行 `lsusb | grep -i 05c6` 确认端口；若能看到 `05c6:9008` 但 `edl.py` 报权限错误或端口占用，执行：
    ```bash
    sudo modprobe -r qcserial

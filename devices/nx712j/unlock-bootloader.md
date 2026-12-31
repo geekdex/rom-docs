@@ -23,7 +23,7 @@ head:
 :::
 
 ::: info 致谢
-核心解锁文件（`devprg`、`abl_unlock.elf`、`frp_unlock.img`）提取自 **「中兴家族工具箱 1.3.1」**，已持久化至本仓库 [`files/nx712j/unlock/`](https://github.com/geekdex/lineage_work/tree/main/files/nx712j/unlock)。感谢工具箱作者的整理与分享。
+核心解锁文件（`devprg`、`abl_unlock.elf`、`frp_unlock.img`）提取自 **「中兴家族工具箱 1.3.1」**，已持久化至本仓库 [`files/nx712j/unlock/`](https://github.com/geekdex/rom-docs/tree/main/files/nx712j/unlock)。感谢工具箱作者的整理与分享。
 :::
 
 ::: tip 已解锁可跳过
@@ -34,12 +34,12 @@ head:
 
 1. 确认已完成 [刷机工具准备](/devices/nx712j/tools-setup)：
    - 已安装最新版 `adb` / `fastboot`（`adb version && fastboot --version` 有输出）；
-   - 已下载并解压 [lineage_work-main.zip](https://github.com/geekdex/lineage_work/archive/refs/heads/main.zip)（**无需 Git**；若使用 `git clone`，将下方路径中的 `lineage_work-main` 改为 `lineage_work`）；
+   - 已下载并解压 [rom-docs-main.zip](https://github.com/geekdex/rom-docs/archive/refs/heads/main.zip)（**无需 Git**；若使用 `git clone`，将下方路径中的 `rom-docs-main` 改为 `rom-docs`）；
    - Linux 已配置 udev 规则；Windows 已安装 ADB/Fastboot 与 Qualcomm 9008 驱动。
 2. 确认电脑已安装 **Python 3**（`python3 --version`；Windows 若无，从 [python.org](https://www.python.org/downloads/) 安装并勾选 **Add python.exe to PATH**）。
 3. 进入解压后的仓库目录并校验解锁文件：
    ```bash
-   cd ~/nx741j/lineage_work-main   # Windows 示例：cd C:\nx741j\lineage_work-main
+   cd ~/nx712j/rom-docs-main   # Windows 示例：cd C:\nx712j\rom-docs-main
    cd files/nx712j/unlock && sha256sum -c SHA256SUMS.txt
    cd ../../..
    ```
