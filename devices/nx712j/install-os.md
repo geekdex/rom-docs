@@ -25,12 +25,12 @@ head:
 ## 基本准备要求
 
 1. 设备已进入 LineageOS Recovery 主菜单。
-2. 前往 [下载与更新日志](/devices/nx712j/downloads) 下载最新的完整刷机包 `lineage-24.0-20261230-UNOFFICIAL-NX712J.zip` 及 `SHA256SUMS.txt`，放在电脑上的已知目录。
+2. 前往 [下载与更新日志](/devices/nx712j/downloads) 下载最新的完整刷机包 `lineage-24.0-20261231-UNOFFICIAL-NX712J.zip` 及 `SHA256SUMS.txt`，放在电脑上的已知目录。
 3. 校验 SHA256（Windows PowerShell）：
    ```powershell
-   (Get-FileHash .\lineage-24.0-20261230-UNOFFICIAL-NX712J.zip -Algorithm SHA256).Hash.ToLower()
+   (Get-FileHash .\lineage-24.0-20261231-UNOFFICIAL-NX712J.zip -Algorithm SHA256).Hash.ToLower()
    ```
-   应与 [下载与更新日志](/devices/nx712j/downloads) 中的 `5cd4c991…0dc3` 一致；Linux / macOS 可用 `sha256sum -c SHA256SUMS.txt`。校验不通过请重新下载。
+   应与 [下载与更新日志](/devices/nx712j/downloads) 中的 `ca2868e8…acd1f` 一致；Linux / macOS 可用 `sha256sum -c SHA256SUMS.txt`。校验不通过请重新下载。
 4. 手机电量 ≥ 50%。
 5. 电脑已安装 Android SDK Platform-Tools（`adb`），若未安装见 [刷机工具准备](/devices/nx712j/tools-setup)（官方下载：[Google 开发者中国网站 · SDK 平台工具](https://developer.android.google.cn/studio/releases/platform-tools?hl=zh-cn)）。
 
@@ -59,7 +59,7 @@ head:
    - **Apply from ADB**
 2. 屏幕会显示 `Now send the package you want to apply to the device with "adb sideload <filename>"...`，此时在电脑终端执行（将文件名替换为你下载的**真实路径**）：
    ```powershell
-   adb sideload lineage-24.0-20261230-UNOFFICIAL-NX712J.zip
+   adb sideload lineage-24.0-20261231-UNOFFICIAL-NX712J.zip
    ```
 3. 等待传输与安装完成（通常 2–5 分钟）。
    - **预期结果**：手机屏幕显示安装完成且**没有红色报错**，电脑终端输出 `Total xfer: 1.00x`。

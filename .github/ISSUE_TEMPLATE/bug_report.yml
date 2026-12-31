@@ -21,7 +21,7 @@ body:
     id: build
     attributes:
       label: 构建版本日期
-      placeholder: 例如：lineage-24.0-20261230-UNOFFICIAL-NX712J
+      placeholder: 例如：lineage-24.0-20261231-UNOFFICIAL-NX712J
     validations:
       required: true
 

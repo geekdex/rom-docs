@@ -38,7 +38,7 @@ head:
 
 ## 真机截图
 
-以下为 `NX712J` 运行 LineageOS 24.0（Android 17，截自 `20261121` 构建）的实际屏幕截图：
+以下为 `NX712J` 运行 LineageOS 24.0（Android 17，截自 `20261231` 构建）的实际屏幕截图：
 
 <div class="nl-shot-grid">
   <figure>
@@ -60,6 +60,7 @@ head:
 | 模式 | 进入方式 |
 | :--- | :--- |
 | **Fastboot / Bootloader** | 系统内 `adb reboot bootloader`（无需按实体键） |
+| **FastbootD（刷写分区用）** | 系统内 `adb reboot fastboot`；Bootloader 下 `fastboot reboot fastboot` |
 | **LineageOS Recovery** | 系统内 `adb reboot recovery`；或 Fastboot 下 `fastboot reboot recovery` |
 | **9008 / EDL** | 系统内 `adb reboot edl`（屏幕黑屏属正常现象） |
 | **Recovery（变砖时）** | 9008 向 `misc` 分区写入 `boot-recovery\0` |
@@ -77,11 +78,11 @@ head:
 | **原厂基线** | Android 15 (`CN_PQ82A11-user 15 AQ3A.240812.002`) |
 | **适配系统** | LineageOS 24.0 (Android 17, `UNOFFICIAL`) |
 | **分区架构** | A/B 动态分区 (`super` = 10 GiB) |
-| **当前最新版本** | `2026-12-30 (r2)`（详见 [下载与更新日志](/devices/nx712j/downloads)） |
+| **当前最新版本** | `2026-12-31`（详见 [下载与更新日志](/devices/nx712j/downloads)） |
 
 ## 功能适配状态
 
-以下为 **当前最新版本 `2026-12-30 (r2)`** 的实测适配状态；各历史版本的变更记录与校验信息请查看 [下载与更新日志](/devices/nx712j/downloads)。
+以下为 **当前最新版本 `2026-12-31`** 的实测适配状态；变更记录与校验信息请查看 [下载与更新日志](/devices/nx712j/downloads)。
 
 ### 已真机验证正常
 - 120Hz 亮屏显示、触摸屏、USB / ADB / MTP / USB Gadget

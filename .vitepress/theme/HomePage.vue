@@ -28,8 +28,8 @@ const deviceSpecs = [
 ]
 
 const latestBuild = {
-  date: '2026-12-30 (r2)',
-  file: 'lineage-24.0-20261230-UNOFFICIAL-NX712J.zip',
+  date: '2026-12-31',
+  file: 'lineage-24.0-20261231-UNOFFICIAL-NX712J.zip',
 }
 </script>
 
