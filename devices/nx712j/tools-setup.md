@@ -47,14 +47,14 @@ fastboot --version
 
 本站已把所需的 **9008 开源工具 (`tools/edl/`)** 与 **解锁核心文件 (`files/nx712j/unlock/`)** 放在同一个仓库压缩包中，直接下载解压即可：
 
-- **方式 A（推荐，无需 Git）**：点击下载 [nx741j_lineageos-main.zip](https://github.com/geekdex/nx741j_lineageos/archive/refs/heads/main.zip)，解压到不含中文和空格的目录（例如 Windows `C:\nx741j\`，Linux/macOS `~/nx741j/`）。解压后得到 `nx741j_lineageos-main` 文件夹，里面包含：
+- **方式 A（推荐，无需 Git）**：点击下载 [lineage_work-main.zip](https://github.com/geekdex/lineage_work/archive/refs/heads/main.zip)，解压到不含中文和空格的目录（例如 Windows `C:\nx741j\`，Linux/macOS `~/nx741j/`）。解压后得到 `lineage_work-main` 文件夹，里面包含：
   - `tools/edl/`：开源 9008 通信工具（`edl.py` 与驱动脚本）
   - `files/nx712j/unlock/`：解锁核心文件
 - **方式 B（已装 Git 可选）**：
   ```bash
-  git clone --depth 1 https://github.com/geekdex/nx741j_lineageos.git
+  git clone --depth 1 https://github.com/geekdex/lineage_work.git
   ```
-  > 若用 `git clone`，下面命令中的目录名 `nx741j_lineageos-main` 改为 `nx741j_lineageos`。
+  > 若用 `git clone`，下面命令中的目录名 `lineage_work-main` 改为 `lineage_work`。
 
 ## 3. 配置 9008 与 USB 驱动
 
@@ -63,7 +63,7 @@ fastboot --version
 无需安装 USB 驱动。打开终端，**先进入刚才解压的目录**，再配置一次 udev 规则（防止系统抢占 9008 端口）：
 
 ```bash
-cd ~/nx741j/nx741j_lineageos-main/tools/edl
+cd ~/nx741j/lineage_work-main/tools/edl
 sudo cp Drivers/51-edl.rules /etc/udev/rules.d/
 sudo cp Drivers/blacklist-qcserial.conf /etc/modprobe.d/
 sudo udevadm control --reload-rules && sudo udevadm trigger
