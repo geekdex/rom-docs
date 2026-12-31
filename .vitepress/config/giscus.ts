@@ -19,9 +19,9 @@ const env = (import.meta as { env?: Record<string, string | undefined> }).env ??
 
 export const giscusConfig: GiscusConfig = {
   repo: (env.VITE_GISCUS_REPO as `${string}/${string}`) || 'geekdex/rom-docs',
-  repoId: env.VITE_GISCUS_REPO_ID || '',
-  category: env.VITE_GISCUS_CATEGORY || 'Feedback',
-  categoryId: env.VITE_GISCUS_CATEGORY_ID || '',
+  repoId: env.VITE_GISCUS_REPO_ID || 'R_kgDOWoghrg',
+  category: env.VITE_GISCUS_CATEGORY || 'Announcements',
+  categoryId: env.VITE_GISCUS_CATEGORY_ID || 'DIC_kwDOWoghrs4DOzwm',
   lightTheme: 'light',
   darkTheme: 'dark_dimmed',
   lang: 'zh-CN',
