@@ -30,13 +30,82 @@ const cloudMirrors = [
 
 const releases: ReleaseBuild[] = [
   {
+    id: '20270101',
+    version: '24.0',
+    android: 'Android 17',
+    date: '2027-01-01',
+    type: 'UNOFFICIAL',
+    channel: 'Beta',
+    latest: true,
+    rom: {
+      name: 'lineage-24.0-20270101-UNOFFICIAL-NX712J.zip',
+      role: '完整刷机包（第 3 步 adb sideload）',
+      size: '2.2 GB (2,346,531,304 B)',
+      sha256: '31ff6971dcd1e48cdc0224698fb80bc4846ce8543b2134768d8e015b0ec16e0e',
+    },
+    images: [
+      {
+        name: 'recovery.img',
+        role: 'LineageOS Recovery',
+        size: '100 MB',
+        sha256: 'ea7e0153ad496a4e930f7d3ca8a08e306fe2885839b7b6e55d881eb9ffeeac58',
+      },
+      {
+        name: 'boot.img',
+        role: '内核启动镜像',
+        size: '96 MB',
+        sha256: 'e69063dbc3c65f5a3183e1d52786961312ff35bb15f8a09430ae1c753d23a66d',
+      },
+      {
+        name: 'vendor_boot.img',
+        role: 'Vendor 启动镜像',
+        size: '96 MB',
+        sha256: '0833091db9c685393ab40c86c3c65e65b352cbc6c49fb2f8dadb90002aea5fd7',
+      },
+      {
+        name: 'dtbo.img',
+        role: '设备树覆盖镜像',
+        size: '24 MB',
+        sha256: '71dfa3463815374c55a0d9d2450f2eb65d36dc29a8c4fe2750ef03f2e9841116',
+      },
+      {
+        name: 'init_boot.img',
+        role: '通用 Ramdisk',
+        size: '8.0 MB',
+        sha256: '57c4e11a3e75c8ecf8730682274d237c8f412831171f0e9bd2009d2b8c34fc56',
+      },
+      {
+        name: 'vbmeta.img',
+        role: 'AVB 校验元数据',
+        size: '64 KB',
+        sha256: 'a6b8003cf180590e7c64c722710bb6f8921a46d40b9b9fbaadb44ee4de75b074',
+      },
+      {
+        name: 'vbmeta_system.img',
+        role: 'System AVB 元数据',
+        size: '64 KB',
+        sha256: '203aa92ff8750b83b4033d699dd3e953fb1e5d1cde6ce63c590c47d3a2537512',
+      },
+    ],
+    changelog: [
+      '修复屏幕自动亮度未生效：从原厂 Android 15 framework-res.apk 提取完整 8 档环境光 / 9 档亮度与 49 点背光-尼特样条曲线写入 FrameworksResTarget，真机光感自动调光已生效',
+      '修复 16:9 取景时屏下前摄像素点发光问题：新增轻量持久化系统服务 Nx712jUdcMask（system_ext），仅在前摄打开时于摄像头区域绘制纯黑 #000000 圆形遮罩，支持四方向旋转且无常驻挖孔',
+      '修复后置多摄仅能调用 1x 主摄的问题：在 camxoverridesettings.txt 启用 legacy 枚举（multiCameraEnable=FALSE、multiCameraUseLegacyTables=1）',
+      '修复 legacy 相机枚举下的折叠屏空指针崩溃：对 com.qti.chi.override.so 偏移 0x3218dc 做最小指令补丁，跳过非折叠直板机不适用的逻辑相机检查',
+      '新增 ApertureResTarget 覆盖配置（config_enableAuxCameras=true），Aperture 完整开放 .5x 超广角 / 1x 主摄 / 2.3x 潜望长焦切换与前置屏下镜头（4/4 摄全部实测预览与全分辨率 JPEG 拍照通过）',
+      '启用原生 60fps 视频录制：在 ApertureResTarget 中为硬件真实支持的 1x 主摄（0）与 2.3x 长焦（3）开放 sd|hd|fhd|uhd @ 60fps，屏蔽不支持高速模式的 .5x 与前摄虚假 60fps',
+      '启用原生 4K（2160p）视频录制配置：在 init.qcom.rc 增加 ro.media.xml_variant.profiles=${vendor.media.target_variant}，使系统加载含 4K 的 /vendor/etc/media_profiles_kalama.xml',
+      '真机录像实测通过（立体声 AAC 48kHz、0 崩溃）：1x 4K@30fps（30.01fps）、1x 4K@60fps（60.01fps）、.5x 4K@30fps（30.13fps）、2.3x 4K@30fps（29.95fps）、2.3x 4K@60fps（60.01fps）及 1080p/720p@60fps 均正常出片',
+      '镜像内 dump.erofs 预检通过：composer-service.xml、FrameworksResTarget.apk 与 ApertureResTarget.apk 均已正确打入 vendor.img',
+    ],
+  },
+  {
     id: '20261231',
     version: '24.0',
     android: 'Android 17',
     date: '2026-12-31',
     type: 'UNOFFICIAL',
     channel: 'Beta',
-    latest: true,
     rom: {
       name: 'lineage-24.0-20261231-UNOFFICIAL-NX712J.zip',
       role: '完整刷机包（第 3 步 adb sideload）',

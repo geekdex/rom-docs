@@ -1328,6 +1328,31 @@
   margin: 0 0 24px;
 }
 
+.nl-device-features-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--vp-c-text-1);
+  margin: 0 0 8px;
+}
+
+.nl-device-features {
+  margin: 0 0 14px;
+  padding-left: 18px;
+  list-style: disc;
+  display: grid;
+  gap: 4px;
+  font-size: 13.8px;
+  line-height: 1.6;
+  color: var(--nl-text-muted);
+}
+
+.nl-device-note {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--nl-text-muted);
+  margin: 0 0 22px;
+}
+
 .nl-spec-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -28,9 +28,23 @@ const deviceSpecs = [
 ]
 
 const latestBuild = {
-  date: '2026-12-31',
-  file: 'lineage-24.0-20261231-UNOFFICIAL-NX712J.zip',
+  date: '2027-01-01',
+  file: 'lineage-24.0-20270101-UNOFFICIAL-NX712J.zip',
 }
+
+const workingFeatures = [
+  '120Hz 亮屏显示、触摸屏与原生自动亮度曲线',
+  'Wi-Fi（2.4GHz / 5GHz 连接、出厂 MAC、国内网络连通性检测）',
+  '蓝牙（开启与扫描正常）',
+  '全部 4 颗摄像头（.5x 超广角 / 1x 主摄 / 2.3x 潜望长焦 / 屏下前摄）',
+  '16:9 前摄区域动态纯黑遮罩（Nx712jUdcMask）',
+  '原生 4K@30fps（.5x / 1x / 2.3x）与 4K/1080p@60fps（1x / 2.3x）视频录制',
+  '双艾为 aw882xx 扬声器外放、麦克风与震动马达',
+  'Goodix gf95xx 光学屏下指纹录入与解锁（HBM 自动开关）',
+  '硬件传感器（33/33）与原厂功耗统计（power_profile.xml）',
+  'Recovery / FastbootD 真实电量读取（ADSP 动态加载）',
+  '双卡 DSDS、5G NR_SA、IMS（VoNR / VoLTE）通话、短信与移动数据',
+]
 </script>
 
 <template>
@@ -102,8 +116,12 @@ const latestBuild = {
             </div>
 
             <h3 class="nl-device-name">Nubia Z50 Ultra</h3>
-            <p class="nl-device-summary">
-              已验证 120Hz 显示、触摸、Wi-Fi、相机、双扬声器、蓝牙、传感器、震动、屏下指纹、Recovery 电量读取、电池功耗统计，以及双卡 5G NR_SA / IMS（VoNR/VoLTE）通话（听筒/免提/静音）、短信与移动数据正常。待验证：NFC 刷卡、GPS 室外定位、高功率快充；当前 SELinux 为 permissive。
+            <p class="nl-device-features-label">已真机验证正常功能：</p>
+            <ul class="nl-device-features">
+              <li v-for="feat in workingFeatures" :key="feat">{{ feat }}</li>
+            </ul>
+            <p class="nl-device-note">
+              待验证：NFC 刷卡、红外遥控、GPS 室外定位、高功率快充；当前 SELinux 为 <code>permissive</code>。
             </p>
 
             <dl class="nl-spec-grid">
