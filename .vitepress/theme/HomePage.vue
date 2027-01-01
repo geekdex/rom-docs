@@ -117,9 +117,11 @@ const workingFeatures = [
 
             <h3 class="nl-device-name">Nubia Z50 Ultra</h3>
             <p class="nl-device-features-label">已真机验证正常功能：</p>
-            <ul class="nl-device-features">
-              <li v-for="feat in workingFeatures" :key="feat">{{ feat }}</li>
-            </ul>
+            <div class="nl-device-features-box" aria-label="已真机验证正常功能列表">
+              <ul class="nl-device-features">
+                <li v-for="feat in workingFeatures" :key="feat">{{ feat }}</li>
+              </ul>
+            </div>
             <p class="nl-device-note">
               待验证：NFC 刷卡、红外遥控、GPS 室外定位、高功率快充；当前 SELinux 为 <code>permissive</code>。
             </p>
