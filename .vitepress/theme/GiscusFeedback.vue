@@ -20,7 +20,8 @@ const props = withDefaults(
   },
 )
 
-const { isDark } = useData()
+const { isDark, lang } = useData()
+const isEn = computed(() => lang.value.startsWith('en'))
 const containerRef = ref<HTMLElement | null>(null)
 const status = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
 
@@ -76,7 +77,7 @@ function mountGiscus() {
   script.setAttribute('data-emit-metadata', '0')
   script.setAttribute('data-input-position', 'top')
   script.setAttribute('data-theme', giscusTheme.value)
-  script.setAttribute('data-lang', giscusConfig.lang)
+  script.setAttribute('data-lang', isEn.value ? 'en' : giscusConfig.lang)
   script.setAttribute('data-loading', 'lazy')
 
   script.addEventListener('load', () => {
@@ -113,24 +114,35 @@ watch(
   <section class="nl-feedback" aria-label="社区反馈与讨论">
     <div class="nl-feedback-actions">
       <a class="nl-fb-btn nl-fb-btn-primary" :href="newIssueUrl" target="_blank" rel="noopener noreferrer">
-        提交结构化 Bug Issue
+        {{ isEn ? 'Submit Bug Issue' : '提交结构化 Bug Issue' }}
       </a>
       <a class="nl-fb-btn" :href="issuesUrl" target="_blank" rel="noopener noreferrer">
-        查看机型 Issue
+        {{ isEn ? 'View Device Issues' : '查看机型 Issue' }}
       </a>
       <a class="nl-fb-btn" :href="discussionsUrl" target="_blank" rel="noopener noreferrer">
-        前往 GitHub Discussions
+        {{ isEn ? 'GitHub Discussions' : '前往 GitHub Discussions' }}
       </a>
     </div>
 
     <div v-if="!configured" class="nl-feedback-notice">
-      <p class="nl-feedback-notice-title">Giscus 评论区尚未完成绑定</p>
-      <p class="nl-feedback-notice-desc">
+      <p class="nl-feedback-notice-title">
+        {{ isEn ? 'Giscus comments are not yet bound' : 'Giscus 评论区尚未完成绑定' }}
+      </p>
+      <p v-if="isEn" class="nl-feedback-notice-desc">
+        Currently pointing to <code>{{ giscusConfig.repo }}</code>, but <code>repoId</code> and <code>categoryId</code> are not configured yet. You can use the buttons above to open GitHub Discussions or Issues directly.
+      </p>
+      <p v-else class="nl-feedback-notice-desc">
         当前已指向仓库 <code>{{ giscusConfig.repo }}</code>，但尚未填写
         <code>repoId</code> 与 <code>categoryId</code>。你可以先通过上方按钮直接前往
         GitHub Discussions / Issues 反馈。
       </p>
-      <p class="nl-feedback-notice-desc nl-feedback-notice-muted">
+      <p v-if="isEn" class="nl-feedback-notice-desc nl-feedback-notice-muted">
+        Maintainers: enable <strong>Discussions</strong>, install the
+        <a href="https://github.com/apps/giscus" target="_blank" rel="noopener noreferrer">giscus GitHub App</a>,
+        then get IDs from <a href="https://giscus.app" target="_blank" rel="noopener noreferrer">giscus.app</a>
+        and put them in <code>.vitepress/config/giscus.ts</code>.
+      </p>
+      <p v-else class="nl-feedback-notice-desc nl-feedback-notice-muted">
         维护者请在仓库开启 <strong>Discussions</strong> 并安装
         <a href="https://github.com/apps/giscus" target="_blank" rel="noopener noreferrer">giscus GitHub App</a>
         后，前往
@@ -142,12 +154,19 @@ watch(
 
     <template v-else>
       <div v-if="status === 'loading'" class="nl-feedback-status">
-        正在加载 GitHub Discussions 评论区…
+        {{ isEn ? 'Loading GitHub Discussions comments…' : '正在加载 GitHub Discussions 评论区…' }}
       </div>
 
       <div v-if="status === 'error'" class="nl-feedback-notice">
-        <p class="nl-feedback-notice-title">评论区加载失败</p>
-        <p class="nl-feedback-notice-desc">
+        <p class="nl-feedback-notice-title">
+          {{ isEn ? 'Failed to load comments' : '评论区加载失败' }}
+        </p>
+        <p v-if="isEn" class="nl-feedback-notice-desc">
+          Could not reach <code>giscus.app</code>. Please use
+          <a :href="discussionsUrl" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
+          or <a :href="newIssueUrl" target="_blank" rel="noopener noreferrer">submit an Issue</a> directly.
+        </p>
+        <p v-else class="nl-feedback-notice-desc">
           当前网络可能无法访问 <code>giscus.app</code>。你可以直接前往
           <a :href="discussionsUrl" target="_blank" rel="noopener noreferrer">GitHub Discussions</a>
           或
@@ -155,7 +174,7 @@ watch(
           参与讨论与反馈。
         </p>
         <button type="button" class="nl-fb-btn nl-fb-retry" @click="mountGiscus">
-          重试加载
+          {{ isEn ? 'Retry' : '重试加载' }}
         </button>
       </div>
 

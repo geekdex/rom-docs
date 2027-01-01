@@ -1,0 +1,44 @@
+# Nubia LineageOS (English)
+
+> Unofficial LineageOS community port and documentation hub for Nubia smartphones (English section under `/en/`). Provides real-device verified status, Bootloader unlocking, LineageOS Recovery flashing, installation steps, and SHA256 checksums.
+
+- Chinese Site (default): https://rom.algs.tech/
+- Chinese LLM Context: https://rom.algs.tech/llms.txt
+
+## Supported Devices
+
+### Nubia Z50 Ultra (NX712J)
+- **Codename / Region**: `NX712J` / `PQ82A11` (`CN_PQ82A11`)
+- **SoC Platform**: Qualcomm Snapdragon 8 Gen 2 (`SM8550` / `kalama`)
+- **Stock Baseline**: Android 15 (`CN_PQ82A11-user 15 AQ3A.240812.002`)
+- **Ported OS**: LineageOS 24.0 (Android 17, `UNOFFICIAL`, Beta)
+- **Latest Build**: `lineage-24.0-20270101-UNOFFICIAL-NX712J.zip` (`2027-01-01`)
+- **Partition Layout**: A/B dynamic partitions (`super` = 10 GiB)
+
+#### Verified Working
+- 120Hz display, touch screen, auto-brightness, USB / ADB / MTP / USB Gadget
+- Wi-Fi (stable 2.4GHz / 5GHz, working connectivity checks)
+- Bluetooth (toggle and scanning)
+- All 4 cameras (`.5x` ultrawide / `1x` main / `2.3x` telephoto / under-display front camera)
+- Dynamic black mask over the under-display front camera in 16:9 mode (no permanent cutout)
+- Native 4K 30fps video (all 3 rear lenses) and 1080p / 4K 60fps video (`1x` & `2.3x`)
+- Stereo speakers, microphones, and vibration motor
+- In-display fingerprint enrollment and unlock
+- Hardware sensors and battery usage statistics
+- Accurate battery level in Recovery / FastbootD
+- Dual-SIM 5G, VoNR / VoLTE calling, SMS, and mobile data
+
+#### Known Issues / Pending Verification
+- SELinux is currently `permissive`
+- `fastboot getvar battery-soc-ok` reports `Fastboot HAL not found` (harmless; real voltage/percentage still work)
+- Pending verification: NFC payments, IR blaster, outdoor GPS lock, high-wattage fast charging
+
+## Documentation Index
+- [Overview & Status](/en/devices/nx712j/)
+- [Prepare Tools](/en/devices/nx712j/tools-setup)
+- [Step 1: Unlock Bootloader](/en/devices/nx712j/unlock-bootloader)
+- [Step 2: Flash LineageOS Recovery](/en/devices/nx712j/flash-recovery)
+- [Step 3: Install LineageOS 24.0](/en/devices/nx712j/install-os)
+- [Downloads & Changelog](/en/devices/nx712j/downloads)
+- [FAQ](/en/devices/nx712j/faq)
+- [Feedback & Discussion](/en/devices/nx712j/feedback)

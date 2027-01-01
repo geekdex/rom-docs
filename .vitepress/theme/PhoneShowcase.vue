@@ -1,33 +1,42 @@
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
-import { withBase } from 'vitepress'
+import { ref, computed, onMounted, onBeforeUnmount, watch } from 'vue'
+import { useData, withBase } from 'vitepress'
 
-const slides = [
+const { lang } = useData()
+const isEn = computed(() => lang.value.startsWith('en'))
+
+const slides = computed(() => [
   {
     id: 'home',
-    label: '桌面',
-    caption: '纯净 Trebuchet 桌面',
+    label: isEn.value ? 'Home' : '桌面',
+    caption: isEn.value ? 'Clean Trebuchet Home' : '纯净 Trebuchet 桌面',
     src: '/images/devices/nx712j/homescreen.png',
-    alt: 'Nubia Z50 Ultra 运行 LineageOS 24.0 的桌面主屏截图',
+    alt: isEn.value
+      ? 'Nubia Z50 Ultra running LineageOS 24.0 home screen'
+      : 'Nubia Z50 Ultra 运行 LineageOS 24.0 的桌面主屏截图',
     glow: 'radial-gradient(circle, rgba(56, 189, 248, 0.38) 0%, rgba(79, 70, 229, 0.12) 60%, transparent 75%)',
   },
   {
     id: 'drawer',
-    label: '应用',
-    caption: '精简内置应用抽屉',
+    label: isEn.value ? 'Apps' : '应用',
+    caption: isEn.value ? 'Minimal App Drawer' : '精简内置应用抽屉',
     src: '/images/devices/nx712j/app-drawer.png',
-    alt: 'Nubia Z50 Ultra 运行 LineageOS 24.0 的应用抽屉截图',
+    alt: isEn.value
+      ? 'Nubia Z50 Ultra running LineageOS 24.0 app drawer'
+      : 'Nubia Z50 Ultra 运行 LineageOS 24.0 的应用抽屉截图',
     glow: 'radial-gradient(circle, rgba(99, 102, 241, 0.38) 0%, rgba(56, 189, 248, 0.14) 60%, transparent 75%)',
   },
   {
     id: 'about',
-    label: '系统',
+    label: isEn.value ? 'System' : '系统',
     caption: 'Android 17 · NX712J',
     src: '/images/devices/nx712j/about-android17.png',
-    alt: 'Nubia Z50 Ultra 运行 LineageOS 24.0 Android 17 的系统版本信息截图',
+    alt: isEn.value
+      ? 'Nubia Z50 Ultra running LineageOS 24.0 Android 17 about phone screen'
+      : 'Nubia Z50 Ultra 运行 LineageOS 24.0 Android 17 的系统版本信息截图',
     glow: 'radial-gradient(circle, rgba(16, 185, 129, 0.30) 0%, rgba(79, 70, 229, 0.14) 60%, transparent 75%)',
   },
-]
+])
 
 const activeIndex = ref(0)
 const isPaused = ref(false)
@@ -41,7 +50,7 @@ function startTimer() {
   stopTimer()
   timer = setInterval(() => {
     if (!isPaused.value && !isZoomed.value) {
-      activeIndex.value = (activeIndex.value + 1) % slides.length
+      activeIndex.value = (activeIndex.value + 1) % slides.value.length
     }
   }, INTERVAL_MS)
 }
@@ -54,7 +63,7 @@ function stopTimer() {
 }
 
 function selectSlide(idx: number) {
-  activeIndex.value = (idx + slides.length) % slides.length
+  activeIndex.value = (idx + slides.value.length) % slides.value.length
   if (!isZoomed.value) {
     startTimer()
   }
@@ -168,7 +177,7 @@ onBeforeUnmount(() => {
           <circle cx="11" cy="11" r="7" />
           <path d="M21 21l-4.35-4.35M11 8v6M8 11h6" />
         </svg>
-        点击放大预览
+        {{ isEn ? 'Click to zoom' : '点击放大预览' }}
       </span>
     </button>
 
@@ -194,7 +203,7 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <p class="nl-phone-caption">{{ slides[activeIndex].caption }} · 真机实拍</p>
+    <p class="nl-phone-caption">{{ slides[activeIndex].caption }} · {{ isEn ? 'Real Device' : '真机实拍' }}</p>
 
     <!-- 放大预览弹窗（整机边框 + 当前截图一同放大，支持 H5 左右滑动与 ESC 关闭） -->
     <Teleport to="body">
@@ -275,7 +284,7 @@ onBeforeUnmount(() => {
                 <span>{{ slide.label }}</span>
               </button>
             </div>
-            <p class="nl-zoom-meta">{{ slides[activeIndex].caption }} · 可左右滑动或按 Esc 关闭</p>
+            <p class="nl-zoom-meta">{{ slides[activeIndex].caption }} · {{ isEn ? 'Swipe or press Esc to close' : '可左右滑动或按 Esc 关闭' }}</p>
           </div>
         </div>
       </Transition>

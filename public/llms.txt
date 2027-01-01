@@ -1,6 +1,9 @@
 # Nubia LineageOS
 
-> 努比亚机型 LineageOS 非官方（UNOFFICIAL）社区适配与文档站点。提供真实设备验证的适配状态、Bootloader 解锁、LineageOS Recovery 刷入、系统安装步骤与镜像校验信息。
+> 努比亚机型 LineageOS 非官方（UNOFFICIAL）社区适配与文档站点（中文主站 + `/en/` 英文站）。提供真实设备验证的适配状态、Bootloader 解锁、LineageOS Recovery 刷入、系统安装步骤与镜像校验信息。
+
+- English LLM Context: https://rom.algs.tech/llms-en.txt
+- English Site: https://rom.algs.tech/en/
 
 ## 当前支持机型
 
@@ -9,24 +12,28 @@
 - **芯片平台**: Qualcomm Snapdragon 8 Gen 2 (`SM8550` / `kalama`)
 - **原厂基线**: Android 15 (`CN_PQ82A11-user 15 AQ3A.240812.002`)
 - **适配系统**: LineageOS 24.0 (Android 17, `UNOFFICIAL`, Beta)
+- **最新构建**: `lineage-24.0-20270101-UNOFFICIAL-NX712J.zip` (`2027-01-01`)
 - **分区架构**: A/B 动态分区 (`super` = 10 GiB)
 
 #### 已真机验证正常
-- 120Hz 亮屏显示、触摸屏、USB / ADB / MTP / USB Gadget
-- Wi-Fi（2.4GHz / 5GHz 扫描、连接、自动回连、出厂 MAC 正常、国内网络连通性检测）
-- 相机（前后摄枚举、Aperture 预览、拍照保存、手电筒）
-- 音频（双扬声器外放、麦克风录音）
-- 蓝牙（开启与扫描正常）
-- 硬件传感器（33/33）、震动马达（oneshot）
-- 屏下指纹（Goodix `gf95xx` UDFPS 录入、锁屏图标、HBM 自动关闭与解锁正常）
-- Recovery / FastbootD 真实电量读取（ADSP + `firmware_class.path` 已修复）
+- 120Hz 高刷显示、触摸屏、自动亮度、USB / ADB / MTP / USB Gadget
+- Wi-Fi（2.4GHz / 5GHz 连接稳定，网络状态检测正常）
+- 蓝牙（开启与设备扫描正常）
+- 全部 4 颗摄像头（`.5x` 超广角 / `1x` 主摄 / `2.3x` 潜望长焦 / 屏下前摄）
+- 16:9 拍照时屏下前摄区域自动遮黑（平时无挖孔）
+- 原生 4K 30fps 视频录制（后置三摄）与 1080p / 4K 60fps 视频录制（主摄与长焦）
+- 双扬声器外放、麦克风与震动马达
+- 屏下指纹录入与解锁
+- 硬件传感器与电池耗电统计
+- Recovery / FastbootD 真实电量显示
+- 双卡 5G、高清通话（VoNR / VoLTE）、短信与移动数据
 
 #### 已知问题 / 尚未验证
-- SELinux 当前为 `permissive`，稳定版前待收敛
-- `fastboot getvar battery-soc-ok` 报 `Fastboot HAL not found`（不影响 `battery-voltage` / `battery-soc`）
-- SIM 卡 / 通话 / 短信 / 5G / VoLTE、NFC、红外遥控、GPS 室外定位、高功率快充待补全实测
+- SELinux 当前为 `permissive`
+- `fastboot getvar battery-soc-ok` 报 `Fastboot HAL not found`（不影响真实电量读取）
+- NFC 刷卡、红外遥控、GPS 室外定位、高功率快充待补全实测
 
-## 文档索引
+## 文档索引（中文）
 - [机型概览与功能状态](/devices/nx712j/)
 - [刷机工具准备](/devices/nx712j/tools-setup)
 - [第 1 步：解锁 Bootloader](/devices/nx712j/unlock-bootloader)
@@ -34,3 +41,14 @@
 - [第 3 步：安装 LineageOS 24.0](/devices/nx712j/install-os)
 - [下载与更新日志](/devices/nx712j/downloads)
 - [常见问题](/devices/nx712j/faq)
+- [问题反馈与讨论](/devices/nx712j/feedback)
+
+## Documentation Index (English)
+- [Overview & Status](/en/devices/nx712j/)
+- [Prepare Tools](/en/devices/nx712j/tools-setup)
+- [Step 1: Unlock Bootloader](/en/devices/nx712j/unlock-bootloader)
+- [Step 2: Flash LineageOS Recovery](/en/devices/nx712j/flash-recovery)
+- [Step 3: Install LineageOS 24.0](/en/devices/nx712j/install-os)
+- [Downloads & Changelog](/en/devices/nx712j/downloads)
+- [FAQ](/en/devices/nx712j/faq)
+- [Feedback & Discussion](/en/devices/nx712j/feedback)
